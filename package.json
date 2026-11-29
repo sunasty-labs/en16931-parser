@@ -1,0 +1,50 @@
+{
+  "name": "en16931-parser",
+  "version": "1.0.0",
+  "description": "Zero-dependency EN 16931, Factur-X, ZUGFeRD, and XRechnung (CII & UBL 2.1) XML e-invoice parser, XXE guard, and arithmetic validator.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "en16931-parser": "bin/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "bin/cli.js",
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "en16931",
+    "factur-x",
+    "zugferd",
+    "xrechnung",
+    "e-invoice",
+    "ubl",
+    "cii",
+    "xml",
+    "cli"
+  ],
+  "author": "Bastien Sulyan <contact@sunasty.com> (https://sunasty.com)",
+  "license": "MIT",
+  "homepage": "https://sunasty.com/einvoice-viewer/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sunasty-labs/en16931-parser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sunasty-labs/en16931-parser/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

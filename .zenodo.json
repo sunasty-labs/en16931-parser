@@ -1,0 +1,36 @@
+{
+  "title": "sunasty-labs/en16931-parser: Zero-dependency EN 16931, Factur-X, ZUGFeRD & XRechnung Parser",
+  "description": "Zero-dependency EN 16931, Factur-X, ZUGFeRD, and XRechnung (CII & UBL 2.1) XML e-invoice parser, XXE guard, and arithmetic validator.",
+  "creators": [
+    {
+      "name": "Sulyan, Bastien",
+      "affiliation": "Sunasty Labs"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "en16931",
+    "factur-x",
+    "zugferd",
+    "xrechnung",
+    "e-invoice",
+    "ubl",
+    "cii",
+    "xml",
+    "cli"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://sunasty.com/einvoice-viewer/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/sunasty-labs/en16931-parser",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ],
+  "upload_type": "software"
+}
