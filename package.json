@@ -1,6 +1,6 @@
 {
   "name": "en16931-parser",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency EN 16931, Factur-X, ZUGFeRD, and XRechnung (CII & UBL 2.1) XML e-invoice parser, XXE guard, and arithmetic validator.",
   "type": "module",
   "main": "./dist/index.js",
@@ -28,10 +28,14 @@
     "factur-x",
     "zugferd",
     "xrechnung",
+    "peppol",
     "e-invoice",
     "ubl",
     "cii",
     "xml",
+    "iban",
+    "typescript",
+    "zero-dependencies",
     "cli"
   ],
   "author": "Bastien Sulyan <contact@sunasty.com> (https://sunasty.com)",

@@ -52,7 +52,7 @@ if (args.length === 0 || args.includes('-h') || args.includes('--help')) {
 const xml = readInput(args);
 const result = parseEinvoiceXml(xml);
 if (!result.ok) {
-  process.stderr.write(`Error [${result.errorCode}]: ${result.errorMessage}\n`);
+  process.stderr.write(`Error [${result.errorCode}]: ${result.reason}\n`);
   process.exit(1);
 }
 
@@ -68,7 +68,7 @@ if (args.includes('--json')) {
     `Seller:  ${invoice.seller.name || '-'} (${invoice.seller.vatId || 'no VAT ID'})`,
     `Buyer:   ${invoice.buyer.name || '-'} (${invoice.buyer.vatId || 'no VAT ID'})`,
     `Lines:   ${invoice.lines.length} | Currency: ${invoice.currency}`,
-    `Totals:  Net ${invoice.totals.lineTotal.toFixed(2)} + Tax ${invoice.totals.taxTotal.toFixed(2)} = Grand ${invoice.totals.grandTotal.toFixed(2)} | Due ${invoice.totals.duePayable.toFixed(2)}`,
+    `Totals:  Net ${invoice.totals.lineTotalAmount.toFixed(2)} + Tax ${invoice.totals.taxTotal.toFixed(2)} = Grand ${invoice.totals.grandTotal.toFixed(2)} | Due ${invoice.totals.duePayable.toFixed(2)}`,
     `Math OK: ${invoice.arithmeticCheck.passed ? 'PASS' : 'MISMATCH'} | IBAN Valid: ${invoice.payment.iban ? String(invoice.payment.ibanValid) : 'N/A'}`,
   ];
   process.stdout.write(lines.join('\n') + '\n');

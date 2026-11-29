@@ -79,20 +79,30 @@ test('handles CreditNote, embedded PDF attachments, date/IBAN formatting, CSV/JS
   assert.equal(parsedJson.invoiceNumber, 'FX-2026-0142');
 });
 
-test('CLI supports --sample --json and rejects XXE via --stdin', () => {
+test('CLI supports --sample summary, --sample --json, and prints XXE reason on stderr', () => {
+  const summaryOut = execFileSync(process.execPath, ['bin/cli.js', '--sample', 'cii'], {
+    encoding: 'utf8',
+  });
+  assert.match(summaryOut, /Math OK: PASS/);
+  assert.doesNotMatch(summaryOut, /undefined/);
+
   const jsonOut = execFileSync(process.execPath, ['bin/cli.js', '--sample', 'ubl', '--json'], {
     encoding: 'utf8',
   });
   const parsed = JSON.parse(jsonOut);
   assert.equal(parsed.standard, 'UBL');
 
-  assert.throws(
-    () =>
-      execFileSync(process.execPath, ['bin/cli.js', '--stdin'], {
-        input: '<!DOCTYPE x><Invoice/>',
-        encoding: 'utf8',
-        stdio: 'pipe',
-      }),
-    /XXE_BLOCKED/,
-  );
+  let stderrOut = '';
+  try {
+    execFileSync(process.execPath, ['bin/cli.js', '--stdin'], {
+      input: '<!DOCTYPE x><Invoice/>',
+      encoding: 'utf8',
+      stdio: 'pipe',
+    });
+    assert.fail('Expected non-zero exit for XXE payload');
+  } catch (err) {
+    stderrOut = String(err.stderr || '');
+  }
+  assert.match(stderrOut, /XXE_BLOCKED/);
+  assert.doesNotMatch(stderrOut, /undefined/);
 });

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "en16931-parser",
+  "description": "Zero-dependency EN 16931, Factur-X, ZUGFeRD, and XRechnung (CII & UBL 2.1) XML e-invoice parser, XXE guard, and arithmetic validator.",
+  "excludeFolders": ["src", "test", "tests", "dist", "coverage", "node_modules", ".github", "skills"],
+  "excludeFiles": ["CHANGELOG.md", "LICENSE", "LICENSE.md", "SECURITY.md", "SKILL.md"],
+  "rules": [
+    "Use named ESM imports from 'en16931-parser'; CommonJS require() is not supported.",
+    "Pass UTF-8 XML strings to parseEinvoiceXml(rawXml); check result.ok before accessing result.invoice or result.reason.",
+    "Pass PDF embedded attachment maps (Map or Record) to pickEmbeddedEinvoiceXmlAttachment(), because this package does not parse PDF binaries directly.",
+    "Rejects <!DOCTYPE> and <!ENTITY> XML declarations with errorCode 'XXE_BLOCKED' and performs zero network calls."
+  ]
+}
