@@ -599,7 +599,7 @@ export function einvoiceToJson(invoice: ParsedEinvoice): string {
 }
 
 /** Built-in Factur-X EN 16931 (UN/CEFACT CII) sample payload (urn: URIs only). */
-export const SAMPLE_FACTURX_CII_XML = `<?xml version="1.0" encoding="UTF-8"?>
+export const SAMPLE_FACTURX_CII_XML: string = `<?xml version="1.0" encoding="UTF-8"?>
 <rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100" xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100" xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">
   <rsm:ExchangedDocumentContext>
     <ram:GuidelineSpecifiedDocumentContextParameter>
@@ -721,7 +721,7 @@ export const SAMPLE_FACTURX_CII_XML = `<?xml version="1.0" encoding="UTF-8"?>
 </rsm:CrossIndustryInvoice>`;
 
 /** Built-in UBL 2.1 XRechnung sample payload (urn: URIs only). */
-export const SAMPLE_UBL_XRECHNUNG_XML = `<?xml version="1.0" encoding="UTF-8"?>
+export const SAMPLE_UBL_XRECHNUNG_XML: string = `<?xml version="1.0" encoding="UTF-8"?>
 <ubl:Invoice xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
   <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
   <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
