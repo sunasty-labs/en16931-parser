@@ -5,7 +5,7 @@ authors:
     given-names: "Bastien"
     affiliation: "Sunasty Labs"
 title: "en16931-parser"
-version: 1.0.0
+version: 1.0.2
 date-released: 2026-11-29
 url: "https://sunasty.com/einvoice-viewer/"
 repository-code: "https://github.com/sunasty-labs/en16931-parser"

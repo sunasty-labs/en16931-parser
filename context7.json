@@ -5,9 +5,10 @@
   "excludeFolders": ["src", "test", "tests", "dist", "coverage", "node_modules", ".github", "skills"],
   "excludeFiles": ["CHANGELOG.md", "LICENSE", "LICENSE.md", "SECURITY.md", "SKILL.md"],
   "rules": [
-    "Use named ESM imports from 'en16931-parser'; CommonJS require() is not supported.",
+    "Install via npm ('en16931-parser') or JSR ('@sunasty/einvoice-parser') using named ESM imports only; CommonJS require() is not supported.",
     "Pass UTF-8 XML strings to parseEinvoiceXml(rawXml); check result.ok before accessing result.invoice or result.reason.",
+    "Error codes returned on failure are 'EMPTY_INPUT' | 'XXE_BLOCKED' | 'INVALID_XML' | 'UNSUPPORTED_SCHEMA'; <!DOCTYPE> and <!ENTITY> declarations trigger 'XXE_BLOCKED'.",
     "Pass PDF embedded attachment maps (Map or Record) to pickEmbeddedEinvoiceXmlAttachment(), because this package does not parse PDF binaries directly.",
-    "Rejects <!DOCTYPE> and <!ENTITY> XML declarations with errorCode 'XXE_BLOCKED' and performs zero network calls."
+    "Full reference and sample XML constants (SAMPLE_FACTURX_CII_XML, SAMPLE_UBL_XRECHNUNG_XML) are documented at https://sunasty-docs.readthedocs.io/en/latest/packages/javascript-en16931-parser/."
   ]
 }

@@ -4,9 +4,13 @@
  *
  * Pure Node-testable module with zero DOM, network, or `pdfjs-dist` dependencies.
  */
+/** Supported EN 16931 XML invoice syntaxes: UN/CEFACT CII or OASIS UBL 2.1. */
 export type EinvoiceStandard = 'CII' | 'UBL';
+/** Parsed e-invoice semantic document kind. */
 export type EinvoiceDocumentKind = 'Invoice' | 'CreditNote';
+/** Deterministic error codes returned when parsing or validation fails. */
 export type EinvoiceErrorCode = 'EMPTY_INPUT' | 'XXE_BLOCKED' | 'INVALID_XML' | 'UNSUPPORTED_SCHEMA';
+/** Structured postal address extracted for seller or buyer parties. */
 export interface EinvoiceAddress {
     readonly street: string;
     readonly additionalStreet: string;
@@ -14,11 +18,13 @@ export interface EinvoiceAddress {
     readonly city: string;
     readonly country: string;
 }
+/** Seller or buyer party identity and postal address. */
 export interface EinvoiceParty {
     readonly name: string;
     readonly vatId: string;
     readonly address: EinvoiceAddress;
 }
+/** Payment instruction and IBAN Mod-97 verification summary. */
 export interface EinvoicePaymentInfo {
     readonly iban: string;
     readonly ibanFormatted: string;
@@ -26,6 +32,7 @@ export interface EinvoicePaymentInfo {
     readonly bic: string;
     readonly paymentReference: string;
 }
+/** Individual invoice line item extracted from CII or UBL. */
 export interface EinvoiceLineItem {
     readonly id: string;
     readonly name: string;
@@ -35,6 +42,7 @@ export interface EinvoiceLineItem {
     readonly lineTotal: number;
     readonly vatRate: number | null;
 }
+/** Monetary summary totals for the parsed e-invoice. */
 export interface EinvoiceTotals {
     readonly lineTotalAmount: number;
     readonly allowanceTotal: number;
@@ -44,6 +52,7 @@ export interface EinvoiceTotals {
     readonly grandTotal: number;
     readonly duePayable: number;
 }
+/** EN 16931 arithmetic cross-check results within the 0.02 rounding tolerance. */
 export interface EinvoiceArithmeticCheck {
     readonly hasLines: boolean;
     readonly linesSum: number;
@@ -55,6 +64,7 @@ export interface EinvoiceArithmeticCheck {
     readonly taxPlusBasisMatchGrandTotal: boolean;
     readonly passed: boolean;
 }
+/** Normalized EN 16931 invoice model produced by {@link parseEinvoiceXml}. */
 export interface ParsedEinvoice {
     readonly standard: EinvoiceStandard;
     readonly documentKind: EinvoiceDocumentKind;
@@ -72,6 +82,7 @@ export interface ParsedEinvoice {
     readonly totals: EinvoiceTotals;
     readonly arithmeticCheck: EinvoiceArithmeticCheck;
 }
+/** Discriminated union returned by {@link parseEinvoiceXml}. */
 export type EinvoiceParseResult = {
     readonly ok: true;
     readonly invoice: ParsedEinvoice;
@@ -81,10 +92,12 @@ export type EinvoiceParseResult = {
     readonly errorCode: EinvoiceErrorCode;
     readonly reason: string;
 };
+/** Embedded PDF file attachment entry compatible with pdfjs-dist getAttachments(). */
 export interface PdfAttachmentEntry {
     readonly filename?: string;
     readonly content?: Uint8Array | null;
 }
+/** Map or plain record of PDF attachments passed to attachment selectors. */
 export type PdfAttachmentCollection = ReadonlyMap<string, PdfAttachmentEntry> | Readonly<Record<string, PdfAttachmentEntry>>;
 /** Normalizes CII `YYYYMMDD` or ISO `YYYY-MM-DD` date strings to `YYYY-MM-DD`. */
 export declare function normalizeEinvoiceDate(raw: string): string;
