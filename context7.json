@@ -1,9 +1,26 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/sunasty-labs/en16931-parser",
+  "public_key": "pk_U16dvabCnp1AOHnOlbmeM",
   "projectTitle": "en16931-parser",
   "description": "Zero-dependency EN 16931, Factur-X, ZUGFeRD, and XRechnung (CII & UBL 2.1) XML e-invoice parser, XXE guard, and arithmetic validator.",
-  "excludeFolders": ["src", "test", "tests", "dist", "coverage", "node_modules", ".github", "skills"],
-  "excludeFiles": ["CHANGELOG.md", "LICENSE", "LICENSE.md", "SECURITY.md", "SKILL.md"],
+  "excludeFolders": [
+    "src",
+    "test",
+    "tests",
+    "dist",
+    "coverage",
+    "node_modules",
+    ".github",
+    "skills"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "LICENSE.md",
+    "SECURITY.md",
+    "SKILL.md"
+  ],
   "rules": [
     "Install via npm ('en16931-parser') or JSR ('@sunasty/einvoice-parser') using named ESM imports only; CommonJS require() is not supported.",
     "Pass UTF-8 XML strings to parseEinvoiceXml(rawXml); check result.ok before accessing result.invoice or result.reason.",
