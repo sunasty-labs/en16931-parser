@@ -63,7 +63,7 @@ cat invoice.xml | npx en16931-parser - --json
 | `pickEmbeddedEinvoiceXmlAttachment(attachments)` | Selects and UTF-8 decodes embedded Factur-X / ZUGFeRD / XRechnung XML files from a PDF attachment `Map` or object. |
 | `selectEmbeddedXmlAttachmentCandidate(attachments)` | Selects the preferred XML attachment entry before decoding bytes. |
 | `decodeEmbeddedXmlBytes(bytes)` | Decodes UTF-8 bytes and strips a leading UTF-8 BOM. |
-| `extractPdfTextSnippet(items, maxLength?)` | Joins PDF.js `getTextContent().items` snippets up to `maxLength` (default `800`). |
+| `extractPdfTextSnippet(items, maxLength?)` | Joins PDF.js `getTextContent().items` snippets up to `maxLength` (default `420`). |
 | `einvoiceLinesToCsv(invoice, includeBom?)` | Exports line items as RFC 4180 CSV with optional UTF-8 BOM. |
 | `einvoiceToJson(invoice)` | Serializes a parsed `ParsedEinvoice` structure to formatted JSON. |
 | `normalizeEinvoiceDate(raw)` | Normalizes CII `YYYYMMDD` or ISO `YYYY-MM-DD` dates to `YYYY-MM-DD`. |
